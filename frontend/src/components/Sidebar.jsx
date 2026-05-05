@@ -1,0 +1,47 @@
+import React from "react";
+import { FolderKanban, Plus, Trash2 } from "lucide-react";
+
+function Sidebar({
+  auth,
+  projects,
+  selectedProjectId,
+  projectForm,
+  onCreateProject,
+  onDeleteProject,
+  onProjectFormChange,
+  onSelectProject
+}) {
+  return (
+    <aside className="sidebar">
+      <div className="brand"><FolderKanban size={22} /> TeamTaskManager</div>
+
+      <form className="project-form" onSubmit={onCreateProject}>
+        <input placeholder="New project" value={projectForm.title} onChange={event => onProjectFormChange({ ...projectForm, title: event.target.value })} />
+        <textarea placeholder="Short description" value={projectForm.description} onChange={event => onProjectFormChange({ ...projectForm, description: event.target.value })} />
+        <button className="primary"><Plus size={16} /> Create</button>
+      </form>
+
+      <nav className="project-list">
+        {projects.map(project => {
+          const isAdmin = project.createdBy?._id === auth._id || project.createdBy === auth._id;
+
+          return (
+            <div key={project._id} className={`project-item ${project._id === selectedProjectId ? "selected" : ""}`}>
+              <button onClick={() => onSelectProject(project._id)}>
+                <span>{project.title}</span>
+                <small>{project.teamMembers?.length || 0} members</small>
+              </button>
+              {isAdmin && (
+                <button className="project-delete" title="Delete project" onClick={() => onDeleteProject(project._id)}>
+                  <Trash2 size={15} />
+                </button>
+              )}
+            </div>
+          );
+        })}
+      </nav>
+    </aside>
+  );
+}
+
+export default Sidebar;
