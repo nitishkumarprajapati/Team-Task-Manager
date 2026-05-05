@@ -1,4 +1,6 @@
-const API_URL = "http://localhost:8000/api";
+// const API_URL = "http://localhost:8000/api";
+const API_URL = "https://team-task-manager-6auv.onrender.com/api";
+
 
 export const apiRequest = async (path, { method = "GET", body, token } = {}) => {
   const response = await fetch(`${API_URL}${path}`, {
